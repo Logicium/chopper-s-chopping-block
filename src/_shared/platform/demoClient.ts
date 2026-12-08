@@ -125,6 +125,7 @@ const demoRooms = [
 // ── Booking (Keystone · Appointments add-on) ─────────────────────────────
 
 const DEMO_TZ = 'America/Denver'
+const DEMO_QUEUE_NUMBER = '+17195550100'
 
 function demoSlots(days = 14): string[] {
   const out: string[] = []
@@ -336,6 +337,20 @@ export const demoClient = {
   },
 
   orderingConfirmOrder: async (id: string): Promise<MealOrderDTO> => demoClient.orderingGetOrder(id),
+
+  // --- Live order queue: no texts leave a demo, the page just walks through the steps ---
+  orderQueueInfo: async (_siteSlug: string) => {
+    await latency()
+    return { open: true, name: 'this kitchen', number: DEMO_QUEUE_NUMBER }
+  },
+  orderQueueRequest: async (_payload: { siteSlug: string; phone: string; code: string }) => {
+    await latency(600)
+    return { status: 'invited' as const, number: DEMO_QUEUE_NUMBER }
+  },
+  orderQueueLeave: async (_payload: { siteSlug: string; phone: string; code: string }) => {
+    await latency(600)
+    return { status: 'left' as const }
+  },
 
   // --- Lodging ---
   lodgingAvailability: async (_siteSlug: string, checkIn: string, checkOut: string, partySize: number) => {

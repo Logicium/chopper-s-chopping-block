@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { contentClient, type ShopConfigDTO, type ShopProductDTO, type ShopProductInput, type ShopOrderDTO } from '../../platform/contentClient'
 import FulfillmentPanel from '../components/FulfillmentPanel.vue'
+import ProductImportPanel from '../components/ProductImportPanel.vue'
 import { useActiveSiteStore } from '../../platform/activeSiteStore'
 import MoneyInput from '../components/inputs/MoneyInput.vue'
 import NumberInput from '../components/inputs/NumberInput.vue'
@@ -24,6 +25,9 @@ const resolved = ref<Required<ShopConfigDTO> | null>(null)
 const products = ref<ShopProductDTO[]>([])
 const orders = ref<ShopOrderDTO[]>([])
 const addOnEnabled = ref(false)
+
+/* Spreadsheet import lives in its own panel; it reloads the list when done. */
+const importOpen = ref(false)
 
 const newProduct = ref<ShopProductInput>({
   sku: '', name: '', description: '', priceCents: 0, currency: 'USD', imageUrl: '', category: '', inventory: -1, active: true, sortOrder: 0,
@@ -302,10 +306,14 @@ watch(siteId, loadAndSync)
             <h2 class="adm-h2">Products</h2>
             <p class="adm-muted">Each product appears as a card on your shop page.</p>
           </div>
-          <button type="button" class="adm-btn adm-btn--sm" :disabled="syncing" @click="syncFromContent">
-            {{ syncing ? 'Importing…' : 'Import from your Products page' }}
-          </button>
+          <div class="shop-cat-actions">
+            <button type="button" class="adm-btn adm-btn--sm" @click="importOpen = true">Import a spreadsheet</button>
+            <button type="button" class="adm-btn adm-btn--sm" :disabled="syncing" @click="syncFromContent">
+              {{ syncing ? 'Importing…' : 'Import from your Products page' }}
+            </button>
+          </div>
         </div>
+        <ProductImportPanel v-model="importOpen" :site-id="siteId" :currency="resolved?.currency || 'USD'" :products="products" @imported="load" />
         <p v-if="syncStatus" class="adm-muted adm-mb">{{ syncStatus }}</p>
 
         <!-- Every category + subcategory already in use, so filing a product is a pick, not a retype. -->
@@ -424,6 +432,7 @@ watch(siteId, loadAndSync)
 .rm-list { list-style: none; padding: 0; margin: 0 0 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .rm-row { display: grid; grid-template-columns: 7rem 10rem 1fr 9rem 6rem 5rem 1.3fr 3rem auto auto; gap: 0.3rem; align-items: center; }
 .rm-row--new { padding-top: 0.5rem; border-top: 1px dashed var(--adm-border); }
+.shop-cat-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
 .rm-row__active { display: flex; align-items: center; gap: 0.25rem; font-size: 0.78rem; color: var(--adm-text-subtle); }
 
 .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }

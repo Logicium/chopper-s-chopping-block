@@ -8,6 +8,7 @@ import NumberInput from '../components/inputs/NumberInput.vue'
 import ToggleInput from '../components/inputs/ToggleInput.vue'
 import SegmentedInput from '../components/inputs/SegmentedInput.vue'
 import PosPanel from '../components/PosPanel.vue'
+import OrderQueuePanel from '../components/OrderQueuePanel.vue'
 import { useToast } from '../composables/useToast'
 import SelectInput from '../components/inputs/SelectInput.vue'
 import SearchSelect from '../components/inputs/SearchSelect.vue'
@@ -490,6 +491,8 @@ watch(siteId, loadAndSync)
         </button>
         <span v-if="savedAt" class="adm-muted">Saved {{ new Date(savedAt).toLocaleTimeString() }}</span>
       </div>
+
+      <OrderQueuePanel :site-id="siteId" />
 
       <PosPanel :site-id="siteId" />
 
