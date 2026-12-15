@@ -101,7 +101,7 @@ export const publicRoutes: RouteRecordRaw[] = [
       seo: {
         title: () => c.sections.servicesPage.title,
         description: () => {
-          const cats = b.listOf(c.services.categories.map((cat) => cat.name.toLowerCase()))
+          const cats = b.listOf(c.services.categories.filter((cat) => cat.name).map((cat) => cat.name.toLowerCase()))
           return b.compose([`Services and rates at ${place()}${cats ? `: ${cats}` : ''}`, c.sections.servicesPage.subtitle])
         },
         schema: ({ site, path }) => serviceNodes(site, path),

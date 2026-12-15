@@ -35,7 +35,7 @@ const reviewItems = computed(() =>
 <template>
   <HeroSection
     :eyebrow="siteConfig.tagline"
-    :title="siteConfig.sections.hero.title"
+    :title="siteConfig.sections.hero.title || siteConfig.brand"
     :subtitle="siteConfig.blurb"
     :image="siteConfig.photos.hero.src"
     :image-alt="siteConfig.photos.hero.alt"
@@ -48,6 +48,7 @@ const reviewItems = computed(() =>
   />
 
   <DispatchBar
+    v-if="siteConfig.dispatch.phone"
     :label="siteConfig.sections.dispatch.label"
     :emergency-label="siteConfig.sections.dispatch.emergencyLabel"
     :phone="siteConfig.dispatch.phone"
@@ -57,6 +58,7 @@ const reviewItems = computed(() =>
   />
 
   <ServicesSection
+    v-if="siteConfig.services.categories.length"
     :eyebrow="siteConfig.sections.services.eyebrow"
     :title="siteConfig.sections.services.title"
     :intro="siteConfig.services.intro"
@@ -65,6 +67,7 @@ const reviewItems = computed(() =>
   />
 
   <CapabilitiesSection
+    v-if="siteConfig.capabilities.items.length"
     :eyebrow="siteConfig.sections.capabilities.eyebrow"
     :title="siteConfig.sections.capabilities.title"
     :intro="siteConfig.capabilities.intro"
@@ -81,6 +84,7 @@ const reviewItems = computed(() =>
   />
 
   <ProjectsSection
+    v-if="siteConfig.projects.items.length"
     :eyebrow="siteConfig.sections.projects.eyebrow"
     :title="siteConfig.sections.projects.title"
     :intro="siteConfig.projects.intro"
@@ -88,6 +92,7 @@ const reviewItems = computed(() =>
   />
 
   <HoursSection
+    v-if="siteConfig.hours.length"
     :eyebrow="siteConfig.sections.hours.eyebrow"
     :title="siteConfig.sections.hours.title"
     :hours="siteConfig.hours"
@@ -95,6 +100,7 @@ const reviewItems = computed(() =>
   />
 
   <TestimonialsSection
+    v-if="reviewItems.length"
     :eyebrow="siteConfig.sections.reviews.eyebrow"
     :title="siteConfig.sections.reviews.title"
     :items="reviewItems"

@@ -16,6 +16,7 @@ import DispatchBar from '../components/sections/DispatchBar.vue'
   />
 
   <DispatchBar
+    v-if="siteConfig.dispatch.phone"
     :label="siteConfig.sections.dispatch.label"
     :emergency-label="siteConfig.sections.dispatch.emergencyLabel"
     :phone="siteConfig.dispatch.phone"
@@ -25,12 +26,14 @@ import DispatchBar from '../components/sections/DispatchBar.vue'
   />
 
   <ServicesSection
+    v-if="siteConfig.services.categories.length"
     :intro="siteConfig.services.intro"
     :categories="siteConfig.services.categories"
     :quote-cta="siteConfig.services.quoteCta"
   />
 
   <CapabilitiesSection
+    v-if="siteConfig.capabilities.items.length"
     :eyebrow="siteConfig.sections.servicesPage.capabilitiesEyebrow"
     :title="siteConfig.sections.servicesPage.capabilitiesTitle"
     :intro="siteConfig.capabilities.intro"

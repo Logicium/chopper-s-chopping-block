@@ -21,6 +21,7 @@ const galleryLimit = computed(() => VARIANT_PHOTO_COUNT[resolveVariant(liveVaria
   />
 
   <ProjectsSection
+    v-if="siteConfig.projects.items.length"
     :intro="siteConfig.projects.intro"
     :items="siteConfig.projects.items"
   />

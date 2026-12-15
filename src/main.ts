@@ -7,12 +7,13 @@ import '@apotome/archetype-shared/styles/base.scss'
 import './styles/themes.scss'
 import './styles/scrollbar.css'
 import '@apotome/archetype-shared/styles/elevate.scss'
-import { PLATFORM_ENABLED } from '@apotome/archetype-shared/platform/config'
+import { DEMO_MODE, PLATFORM_ENABLED, PLATFORM_SITE_KEY } from '@apotome/archetype-shared/platform/config'
 import { archetypeMotion } from '@apotome/archetype-shared/motion'
 import { useSiteContentStore, applyDeep } from '@apotome/archetype-shared/platform/siteContentStore'
 import { applyPage, installSeo, resolveRoute } from '@apotome/archetype-shared/seo/index'
 import { siteConfig } from './config/site.config'
 import { seoSite } from './seo.site'
+import { adoptPlatformContent, clearDemoFacts } from './config/platformContent'
 
 const app = createApp(App)
 const pinia = createPinia()
@@ -22,11 +23,15 @@ app.use(archetypeMotion)
 
 async function boot() {
   const store = useSiteContentStore(pinia)
+  // a client's site never starts from the demo shop's facts, even when the content call fails
+  const provisioned = PLATFORM_ENABLED && !!PLATFORM_SITE_KEY && !DEMO_MODE
+  if (provisioned) clearDemoFacts(siteConfig)
   store.setBuildTimeConfig(siteConfig)
   if (PLATFORM_ENABLED) {
     try {
       await store.hydrate()
       applyDeep(siteConfig as unknown as Record<string, unknown>, store.config)
+      if (provisioned) adoptPlatformContent(siteConfig)
     } catch { /* fall back to build-time config */ }
   }
   // The head follows the route table on every navigation. The prerendered file

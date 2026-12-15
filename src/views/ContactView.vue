@@ -22,6 +22,7 @@ const showBooking = computed(() => store.hasAddOn('appointments'))
   />
 
   <DispatchBar
+    v-if="siteConfig.dispatch.phone"
     :label="siteConfig.sections.dispatch.label"
     :emergency-label="siteConfig.sections.dispatch.emergencyLabel"
     :phone="siteConfig.dispatch.phone"
@@ -47,6 +48,7 @@ const showBooking = computed(() => store.hasAddOn('appointments'))
   />
 
   <HoursSection
+    v-if="siteConfig.hours.length"
     :eyebrow="siteConfig.sections.contactPage.hoursEyebrow"
     :title="siteConfig.sections.hours.title"
     :hours="siteConfig.hours"

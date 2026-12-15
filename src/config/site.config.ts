@@ -116,6 +116,8 @@ export interface KeystoneSiteConfig {
  */
 import { reactive } from 'vue'
 
+export const QUOTE_CTA = { label: 'Request a written quote', to: '/contact' }
+
 export const siteConfig: KeystoneSiteConfig = reactive(({
   brand: 'Keystone Works',
   tagline: 'Auto · Welding · Build',
@@ -145,12 +147,12 @@ export const siteConfig: KeystoneSiteConfig = reactive(({
     hero:  { src: '/photos/hero.jpg',  alt: 'Shop bay at first light' },
     about: { src: '/photos/about.jpg', alt: 'The crew on the floor' },
     gallery: [
-      { src: '/photos/gallery-diesel.jpg', alt: 'Diesel rebuild on the lift' },
-      { src: '/photos/gallery-fab.jpg',    alt: 'Custom trailer fabrication' },
-      { src: '/photos/gallery-weld.jpg',   alt: 'Structural weld, in progress' },
-      { src: '/photos/gallery-truck.jpg',  alt: 'Field service truck loaded out' },
-      { src: '/photos/gallery-build.jpg',  alt: 'Commercial build-out framing' },
-      { src: '/photos/gallery-tools.jpg',  alt: 'Tool wall, end of day' },
+      { src: '/photos/gallery-01.jpg', alt: 'Diesel rebuild on the lift' },
+      { src: '/photos/gallery-02.jpg',    alt: 'Custom trailer fabrication' },
+      { src: '/photos/gallery-03.jpg',   alt: 'Structural weld, in progress' },
+      { src: '/photos/gallery-04.jpg',  alt: 'Field service truck loaded out' },
+      { src: '/photos/gallery-05.jpg',  alt: 'Commercial build-out framing' },
+      { src: '/photos/gallery-06.jpg',  alt: 'Tool wall, end of day' },
       { src: '/photos/gallery-07.jpg', alt: 'Engine bay teardown' },
       { src: '/photos/gallery-08.jpg', alt: 'TIG bead on stainless' },
       { src: '/photos/gallery-09.jpg', alt: 'Steel beam set on a build-out' },
@@ -209,7 +211,7 @@ export const siteConfig: KeystoneSiteConfig = reactive(({
         ],
       },
     ],
-    quoteCta: { label: 'Request a written quote', to: '/contact' },
+    quoteCta: QUOTE_CTA,
   },
   capabilities: {
     intro: 'What we are equipped to handle, on paper.',

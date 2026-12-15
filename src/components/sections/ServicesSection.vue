@@ -29,7 +29,7 @@ withDefaults(defineProps<{
 
       <div class="ks-services__grid" v-cascade="110">
         <section v-for="cat in categories" :key="cat.name" class="ks-services__cat">
-          <header class="ks-services__cat-head">
+          <header v-if="cat.name || cat.description" class="ks-services__cat-head">
             <h3>{{ cat.name }}</h3>
             <p v-if="cat.description">{{ cat.description }}</p>
           </header>
