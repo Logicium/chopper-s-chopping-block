@@ -315,10 +315,11 @@ async function onSubmit(e: Event) {
 }
 .ap-contact__details { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.75rem; }
 .ap-contact__details li {
-  display: grid; grid-template-columns: 110px 1fr; gap: 1rem;
+  display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 1rem;
   padding-bottom: 0.6rem; border-bottom: 1px solid var(--ap-line);
 }
 .ap-contact__details li:last-child { border-bottom: none; }
+.ap-contact__details a, .ap-contact__details strong { overflow-wrap: anywhere; }
 .ap-contact__details span {
   font-size: 0.78rem; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--ap-ink-muted);
