@@ -1,5 +1,8 @@
 <script setup lang="ts">
-withDefaults(defineProps<{
+import { computed } from 'vue'
+import { mapEmbedSrc } from '@apotome/archetype-shared/utils/mapEmbed'
+
+const props = withDefaults(defineProps<{
   eyebrow?: string
   title?: string
   intro?: string
@@ -9,6 +12,8 @@ withDefaults(defineProps<{
   mapEmbedUrl?: string
   formAction?: string
 }>(), { title: 'Get in touch' })
+
+const mapSrc = computed(() => mapEmbedSrc(props.mapEmbedUrl, props.address))
 </script>
 
 <template>
@@ -25,11 +30,11 @@ withDefaults(defineProps<{
           <li v-if="phone"><span>Phone</span><a :href="'tel:' + phone">{{ phone }}</a></li>
           <li v-if="email"><span>Email</span><a :href="'mailto:' + email">{{ email }}</a></li>
         </ul>
-        <div v-if="mapEmbedUrl" class="ap-contact__map">
+        <div v-if="mapSrc" class="ap-contact__map">
           <!-- allow="" disables every Permissions Policy feature inside the iframe so
                Google Maps doesn't trigger the geolocation prompt on first paint. -->
           <iframe
-            :src="mapEmbedUrl"
+            :src="mapSrc"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             allow=""
